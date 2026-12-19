@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="QUE MERENGUE, restaurante de platos típicos en Santa Cruz, Bolivia. Consulta nuestro menú y comunícate por WhatsApp.">
+  <meta name="theme-color" content="#173d2d">
+  <title>QUE MERENGUE | Restaurante de platos típicos</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #173d2d;
+      --forest-deep: #102d22;
+      --cream: #fff8eb;
+      --paper: #fffdf8;
+      --gold: #e5a63b;
+      --orange: #c95d32;
+      --ink: #26342b;
+      --muted: #68736b;
+      --line: rgba(23,61,45,.14);
+      --shadow: 0 22px 60px rgba(26,48,34,.12);
+      --radius: 24px;
+      --content: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+    .wrap { width: min(var(--content), calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      background: var(--forest-deep);
+      color: #f9f0dd;
+      font-size: .88rem;
+      letter-spacing: .02em;
+      text-align: center;
+      padding: 9px 16px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,248,235,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 78px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px;
+      text-decoration: none; font-weight: 950; letter-spacing: .055em;
+      color: var(--forest); font-size: 1.24rem;
+    }
+    .brand-mark {
+      display: grid; place-items: center; width: 43px; height: 43px;
+      border-radius: 50%; background: var(--gold); color: var(--forest-deep);
+      font-family: Georgia, serif; font-size: 1.35rem; font-weight: 900;
+      box-shadow: 0 5px 0 rgba(16,45,34,.12);
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      text-decoration: none; color: #46564a; font-size: .94rem; font-weight: 700;
+    }
+    .nav-links a:hover { color: var(--orange); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 50px; padding: 0 22px; border-radius: 999px;
+      text-decoration: none; font-weight: 800; border: 0; cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--gold); color: var(--forest-deep); box-shadow: 0 9px 22px rgba(229,166,59,.25); }
+    .btn-primary:hover { background: #efb84e; }
+    .btn-dark { background: var(--forest); color: white; }
+    .btn-dark:hover { background: var(--forest-deep); }
+    .hero {
+      position: relative; overflow: hidden; isolation: isolate;
+      background:
+        radial-gradient(circle at 83% 18%, rgba(229,166,59,.2), transparent 25%),
+        radial-gradient(circle at 5% 95%, rgba(201,93,50,.13), transparent 28%),
+        var(--cream);
+      padding: 82px 0 88px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.03fr .97fr;
+      align-items: center; gap: clamp(34px, 6vw, 76px);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--orange); font-size: .78rem; font-weight: 900;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+    h1 {
+      margin: 18px 0 20px; max-width: 680px;
+      color: var(--forest-deep); font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.1rem, 6.2vw, 5.7rem); line-height: .98;
+      letter-spacing: -.055em;
+    }
+    h1 span { color: var(--orange); font-style: italic; }
+    .hero-copy {
+      max-width: 540px; color: #5e6a60; font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+      margin: 0 0 29px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .micro-note { margin-top: 19px; color: var(--muted); font-size: .88rem; }
+    .food-art {
+      position: relative; min-height: 430px; display: grid; place-items: center;
+    }
+    .art-glow {
+      position: absolute; width: min(92%, 440px); aspect-ratio: 1;
+      border-radius: 50%; background: #f0d9a9; opacity: .58;
+      filter: blur(1px);
+    }
+    .plate {
+      position: relative; width: min(82%, 390px); aspect-ratio: 1;
+      border-radius: 50%; background: #fffdf7;
+      border: 13px solid #f1e7d3;
+      box-shadow: 0 30px 65px rgba(51,48,30,.17), inset 0 0 0 2px rgba(23,61,45,.08);
+      display: grid; place-items: center; transform: rotate(-8deg);
+    }
+    .plate-inner {
+      width: 82%; aspect-ratio: 1; border-radius: 50%;
+      border: 2px dashed rgba(23,61,45,.22); display: grid; place-items: center;
+      background: radial-gradient(circle, #f8edda 0 55%, #f2dfbd 56% 100%);
+    }
+    .dish-symbol {
+      font-size: clamp(6rem, 13vw, 10rem); line-height: 1;
+      filter: drop-shadow(0 12px 7px rgba(69,54,27,.15));
+      transform: rotate(8deg);
+    }
+    .stamp {
+      position: absolute; right: 0; bottom: 34px;
+      width: 124px; height: 124px; border-radius: 50%;
+      display: grid; place-items: center; text-align: center;
+      background: var(--forest); color: #fff8eb; border: 6px solid var(--cream);
+      font-family: Georgia, serif; font-size: .92rem; line-height: 1.15;
+      transform: rotate(10deg); box-shadow: var(--shadow);
+    }
+    .stamp strong { display: block; color: var(--gold); font-size: 1.3rem; }
+    .section { padding: 88px 0; }
+    .section-light { background: var(--paper); }
+    .section-dark { background: var(--forest); color: #fff8eb; }
+    .section-head { max-width: 680px; margin-bottom: 38px; }
+    .section-head h2 {
+      margin: 12px 0 13px; font-family: Georgia, serif;
+      font-size: clamp(2.3rem, 4.5vw, 3.7rem); line-height: 1.04;
+      letter-spacing: -.04em; color: var(--forest-deep);
+    }
+    .section-dark .section-head h2 { color: #fff8eb; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+    .section-dark .section-head p { color: #d6e0d5; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature {
+      padding: 27px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: #fff; box-shadow: 0 12px 35px rgba(26,48,34,.045);
+    }
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: 16px; display: grid;
+      place-items: center; background: #f8ebd1; font-size: 1.55rem; margin-bottom: 19px;
+    }
+    .feature h3 { margin: 0 0 8px; color: var(--forest); font-size: 1.18rem; }
+    .feature p { margin: 0; color: var(--muted); font-size: .96rem; }
+    .callout {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 28px;
+      padding: clamp(28px, 5vw, 52px); border-radius: 30px;
+      background: #f6e7c9; color: var(--forest-deep);
+    }
+    .callout h2 {
+      margin: 0 0 8px; font-family: Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05;
+    }
+    .callout p { margin: 0; color: #58665a; max-width: 620px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+    .contact-card {
+      border: 1px solid rgba(255,255,255,.16); border-radius: var(--radius);
+      padding: 28px; background: rgba(255,255,255,.06);
+    }
+    .contact-card p { margin: 0 0 8px; color: #d6e0d5; }
+    .contact-card a { color: var(--gold); font-weight: 800; text-decoration: none; }
+    .contact-card a:hover { text-decoration: underline; }
+    footer { background: var(--forest-deep); color: #d6e0d5; padding: 25px 0; font-size: .9rem; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .footer-row strong { color: #fff8eb; letter-spacing: .06em; }
+    .float-wa {
+      position: fixed; z-index: 30; right: 22px; bottom: 22px;
+      width: 60px; height: 60px; border-radius: 50%;
+      display: grid; place-items: center; background: #1fae62; color: white;
+      text-decoration: none; font-size: 1.7rem; font-weight: 900;
+      box-shadow: 0 10px 28px rgba(0,0,0,.2);
+      border: 3px solid white;
+    }
+    .float-wa:hover { transform: translateY(-3px); }
+    @media (max-width: 800px) {
+      .nav { min-height: 70px; }
+      .nav-links { gap: 14px; }
+      .nav-links a:not(.btn) { display: none; }
+      .hero { padding: 62px 0 66px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .food-art { min-height: 340px; }
+      .plate { width: min(75%, 330px); }
+      .stamp { right: 7%; bottom: 8px; width: 106px; height: 106px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .callout { grid-template-columns: 1fr; }
+      .section { padding: 68px 0; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(var(--content), calc(100% - 30px)); }
+      .brand { font-size: 1.05rem; }
+      .brand-mark { width: 38px; height: 38px; }
+      .nav .btn { min-height: 43px; padding-inline: 14px; font-size: .86rem; }
+      h1 { font-size: clamp(2.9rem, 14vw, 4.1rem); }
+      .hero-actions .btn { width: 100%; }
+      .food-art { min-height: 290px; }
+      .float-wa { width: 54px; height: 54px; right: 15px; bottom: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Restaurante de platos típicos · Santa Cruz, Bolivia</div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="QUE MERENGUE, inicio">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span>QUE MERENGUE</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#sabores">Nuestra cocina</a>
+        <a class="btn btn-dark" href="https://wa.me/59162800737?text=Hola%2C%20quiero%20consultar%20el%20men%C3%BA%20de%20QUE%20MERENGUE." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Tradición que se disfruta</span>
+          <h1>El sabor de lo nuestro, <span>en cada plato.</span></h1>
+          <p class="hero-copy">Bienvenido a QUE MERENGUE, un restaurante de platos típicos en Santa Cruz. Descubre nuestra propuesta gastronómica y consulta el menú directamente por WhatsApp.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/59162800737?text=Hola%2C%20quiero%20conocer%20el%20men%C3%BA%20de%20QUE%20MERENGUE." target="_blank" rel="noopener noreferrer">Ver menú por WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-dark" href="#sabores">Conocer más</a>
+          </div>
+          <p class="micro-note">Santa Cruz · Bolivia</p>
+        </div>
+        <div class="food-art" aria-label="Ilustración decorativa de un plato de comida">
+          <div class="art-glow"></div>
+          <div class="plate"><div class="plate-inner"><div class="dish-symbol" aria-hidden="true">🍲</div></div></div>
+          <div class="stamp"><div><strong>QUE</strong>MERENGUE<br> Sabor típico</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="nosotros">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Nuestra esencia</span>
+          <h2>Una invitación a disfrutar la cocina típica.</h2>
+          <p>En QUE MERENGUE celebramos los sabores de nuestra gastronomía. Conoce nuestra propuesta y contáctanos para consultar los platos disponibles.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">🍽️</div>
+            <h3>Platos típicos</h3>
+            <p>Una propuesta gastronómica dedicada a la cocina tradicional.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">🌽</div>
+            <h3>Sabores de nuestra tierra</h3>
+            <p>Un espacio para acercarte a los sabores que forman parte de nuestra cultura culinaria.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">💬</div>
+            <h3>Atención por WhatsApp</h3>
+            <p>Escríbenos para consultar el menú, disponibilidad y más información.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sabores">
+      <div class="wrap">
+        <div class="callout">
+          <div>
+            <span class="eyebrow">Descubre nuestra propuesta</span>
+            <h2>¿Qué se te antoja hoy?</h2>
+            <p>Consulta directamente nuestro menú de platos típicos y recibe información sobre las opciones disponibles.</p>
+          </div>
+          <a class="btn btn-dark" href="https://wa.me/59162800737?text=Hola%2C%20%C2%BFme%20pueden%20compartir%20el%20men%C3%BA%20y%20las%20opciones%20disponibles%3F" target="_blank" rel="noopener noreferrer">Consultar menú <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="contacto">
+      <div class="wrap contact-grid">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="eyebrow">Estamos en contacto</span>
+          <h2>Tu próximo sabor típico empieza aquí.</h2>
+          <p>Comunícate con QUE MERENGUE. Estamos en Santa Cruz, Bolivia.</p>
+        </div>
+        <div class="contact-card">
+          <p><strong>WhatsApp</strong></p>
+          <a href="https://wa.me/59162800737?text=Hola%2C%20me%20comunico%20con%20QUE%20MERENGUE." target="_blank" rel="noopener noreferrer">+591 62800737</a>
+          <p style="margin-top:20px"><strong>Ubicación general</strong></p>
+          <p>Santa Cruz, Bolivia</p>
+          <a class="btn btn-primary" style="margin-top:15px;color:#102d22" href="https://wa.me/59162800737?text=Hola%2C%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20QUE%20MERENGUE." target="_blank" rel="noopener noreferrer">Escribir ahora <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <strong>QUE MERENGUE</strong>
+      <span>Restaurante de platos típicos · Santa Cruz, Bolivia</span>
+      <span>© <span id="year">2026</span> QUE MERENGUE</span>
+    </div>
+  </footer>
+
+  <a class="float-wa" href="https://wa.me/59162800737?text=Hola%2C%20quiero%20consultar%20por%20QUE%20MERENGUE." target="_blank" rel="noopener noreferrer" aria-label="Contactar a QUE MERENGUE por WhatsApp">✆</a>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
